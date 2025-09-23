@@ -1,0 +1,51 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #000;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+}
+
+.login-card {
+  background-color: #111;
+  padding: 40px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.login-card h1 {
+  margin-bottom: 20px;
+}
+
+.login-card p {
+  margin-bottom: 30px;
+}
+
+.login-card button {
+  background-color: #e50914;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+.login-card button:hover:not(:disabled) {
+  background-color: #f40612;
+}
+
+.login-card button:disabled {
+  background-color: #555;
+  cursor: not-allowed;
+}
+
+.account {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #ccc;
+}
