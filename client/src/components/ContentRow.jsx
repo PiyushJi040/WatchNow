@@ -5,6 +5,10 @@ import './ContentRow.css';
 const ContentRow = ({ title, contents }) => {
   const navigate = useNavigate();
 
+  const handleClick = (content) => {
+    navigate(`/movie/${content.title}`, { state: { content } });
+  };
+
   return (
     <div className="content-row">
       <h2>{title}</h2>
@@ -13,10 +17,10 @@ const ContentRow = ({ title, contents }) => {
           <img
             key={index}
             className="content-poster"
-            src={content.image}
+            src={content.posterUrl || content.image}
             alt={content.title}
             title={content.title}
-            onClick={() => navigate(`/movie/${content.title}`)}
+            onClick={() => handleClick(content)}
             style={{ cursor: 'pointer' }}
           />
         ))}

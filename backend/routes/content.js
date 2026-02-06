@@ -2,19 +2,7 @@ const express = require('express');
 const router = express.Router();
 const Content = require('../models/Content');
 const User = require('../models/User');
-const jwt = require('jsonwebtoken');
-
-// Middleware to verify JWT token
-const auth = (req, res, next) => {
-  try {
-    const token = req.header('Authorization').replace('Bearer ', '');
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    req.userId = decoded.userId;
-    next();
-  } catch (error) {
-    res.status(401).json({ message: 'Unauthorized' });
-  }
-};
+const auth = require('../middleware/auth');
 
 // Get all content
 router.get('/', async (req, res) => {

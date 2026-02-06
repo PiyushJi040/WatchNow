@@ -1,5 +1,6 @@
 import './App.css';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Slider from './components/Slider';
 import ContentRow from './components/ContentRow';
@@ -10,6 +11,7 @@ import Movies from './components/Movies';
 import Sports from './components/Sports';
 import Premium from './components/Premium';
 import Subscription from './components/Subscription';
+import { contentAPI } from './services/api';
 
 const trendingMovies = [
   { title: 'Movie 1', image: '/poster 1.png' },
@@ -30,12 +32,56 @@ const popularMovies = [
 ];
 
 function Home() {
+  const location = useLocation();
+  const [content, setContent] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const searchResults = location.state?.searchResults;
+  const searchQuery = location.state?.query;
+
+  useEffect(() => {
+    if (!searchResults) {
+      fetchContent();
+    }
+  }, [searchResults]);
+
+  const fetchContent = async () => {
+    setLoading(true);
+    try {
+      const response = await contentAPI.getAll();
+      setContent(response.data);
+    } catch (error) {
+      console.error('Error fetching content:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const displayContent = searchResults || content;
+  const movies = displayContent.filter(c => c.type === 'movie');
+  const tvShows = displayContent.filter(c => c.type === 'tv-show');
+
   return (
     <div className="App">
       <Navbar />
       <Slider />
-      <ContentRow title="Trending Now" contents={trendingMovies} />
-      <ContentRow title="Popular on Hotstar" contents={popularMovies} />
+      {searchQuery && <h2 style={{ color: 'white', padding: '20px' }}>Search Results for "{searchQuery}"</h2>}
+      {loading ? (
+        <p style={{ color: 'white', textAlign: 'center' }}>Loading...</p>
+      ) : (
+        <>
+          {displayContent.length > 0 ? (
+            <>
+              {movies.length > 0 && <ContentRow title="Movies" contents={movies} />}
+              {tvShows.length > 0 && <ContentRow title="TV Shows" contents={tvShows} />}
+            </>
+          ) : (
+            <>
+              <ContentRow title="Trending Now" contents={trendingMovies} />
+              <ContentRow title="Popular on Hotstar" contents={popularMovies} />
+            </>
+          )}
+        </>
+      )}
     </div>
   );
 }
